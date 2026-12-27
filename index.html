@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <meta name="description" content="A simple lunch support request for Denis DMK in Kenya.">
+  <title>Lunch Kenya | Support Denis DMK</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 22px;
+      display: grid;
+      place-items: center;
+      color: #17243a;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(145deg, #eef4fb, #f8fafc);
+    }
+    .portal {
+      width: min(100%, 440px);
+      overflow: hidden;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 18px 55px #102b5020;
+    }
+    .hero {
+      padding: 38px 24px 34px;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(145deg, #102b50, #174b79);
+    }
+    .tag {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid #ffffff70;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+    }
+    .brand {
+      margin: 17px 0 0;
+      color: #dce9f7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    h1 { margin: 7px 0 8px; font-size: 30px; letter-spacing: 1.5px; }
+    .amount { margin: 14px 0 5px; font-size: 54px; font-weight: 800; }
+    .hero p { max-width: 290px; margin: 8px auto 0; color: #dce9f7; line-height: 1.55; }
+    .content { padding: 26px; }
+    .label { color: #6c7b90; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
+    .number { margin: 9px 0 18px; color: #137447; font-size: 30px; font-weight: 800; letter-spacing: 1px; }
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 13px;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #f2b84b; outline-offset: 3px; }
+    .pay { color: #fff; background: #13834f; }
+    .copy { margin-top: 10px; color: #17324e; background: #edf3f8; }
+    .steps { margin-top: 20px; padding: 16px; border-radius: 14px; background: #f5f8fb; font-size: 14px; line-height: 1.7; }
+    .steps strong { display: block; margin-bottom: 5px; }
+    .note { margin: 18px 4px 0; color: #718096; text-align: center; font-size: 11px; line-height: 1.5; }
+    footer { padding: 0 20px 22px; color: #8a96a6; text-align: center; font-size: 11px; }
+    @media (max-width: 360px) {
+      body { padding: 12px; }
+      .hero { padding-inline: 18px; }
+      .content { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <section class="hero" aria-labelledby="request-title">
+      <span class="tag">LUNCH SUPPORT REQUEST</span>
+      <p class="brand">LUNCH KENYA</p>
+      <h1 id="request-title">DENIS DMK</h1>
+      <div class="amount">KSh 50</div>
+      <p>I'm requesting a little help for lunch today. Any support is sincerely appreciated. Thank you!</p>
+    </section>
+    <section class="content" aria-label="How to send lunch support">
+      <div class="label">SEND SUPPORT VIA M-PESA</div>
+      <div class="number" id="mpesa">0701959018</div>
+      <button class="pay" id="open-mpesa" type="button">Open M-PESA Menu</button>
+      <button class="copy" id="copy-number" type="button">Copy M-PESA Number</button>
+      <div class="steps">
+        <strong>How to send</strong>
+        1. Open M-PESA on your phone.<br>
+        2. Choose Send Money.<br>
+        3. Enter <b>0701959018</b>.<br>
+        4. Enter KSh 50 and confirm the recipient name before paying.
+      </div>
+      <p class="note">Payment is made manually through M-PESA. This page does not collect payments or verify transactions. Please confirm the recipient name before sending.</p>
+    </section>
+    <footer>Thank you for your kindness ❤️</footer>
+  </main>
+  <script>
+    const number = document.getElementById('mpesa').textContent.trim();
+
+    document.getElementById('open-mpesa').addEventListener('click', () => {
+      window.location.href = 'tel:*334%23';
+    });
+
+    document.getElementById('copy-number').addEventListener('click', async () => {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(number);
+          alert(`M-PESA number copied: ${number}`);
+          return;
+        } catch {
+          // Fall through to show the number when clipboard access is unavailable.
+        }
+      }
+      alert(`M-PESA number: ${number}`);
+    });
+  </script>
+</body>
+</html>
